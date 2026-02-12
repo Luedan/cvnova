@@ -404,7 +404,11 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Button size="lg" className="shadow-lg">
+            <Button 
+              size="lg" 
+              className="shadow-lg"
+              onClick={() => router.push('/templates')}
+            >
               {t.howItWorks.cta}
             </Button>
           </div>
@@ -420,7 +424,11 @@ export default function Home() {
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-10">
             {t.cta.description}
           </p>
-          <Button size="lg" className="shadow-xl hover:shadow-2xl">
+          <Button 
+            size="lg" 
+            className="shadow-xl hover:shadow-2xl"
+            onClick={() => router.push('/templates')}
+          >
             {t.cta.button}
           </Button>
         </div>

@@ -51,7 +51,7 @@ export default function TemplatesPage() {
         </div>
 
         {/* Templates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-32">
           {templates.map((template) => (
             <TemplateCard
               key={template.id}
@@ -62,11 +62,34 @@ export default function TemplatesPage() {
           ))}
         </div>
 
-        {/* Continue Button */}
-        <div className="flex justify-center">
-          <Button onClick={handleContinue} className="px-8 py-4 text-lg">
-            {t.cta.continue || 'Continuar con esta plantilla'} →
-          </Button>
+        {/* Continue Button - Sticky */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 shadow-2xl z-50 transition-all duration-300">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-7xl">
+            <div className="hidden md:flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg overflow-hidden border-2 border-blue-500">
+                {templates.find(t => t.id === selectedTemplate)?.thumbnail && (
+                  <img 
+                    src={templates.find(t => t.id === selectedTemplate)?.thumbnail} 
+                    alt="Template preview"
+                    className="w-full h-full object-cover"
+                  />
+                )}
+              </div>
+              <div>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Plantilla seleccionada:</p>
+                <p className="font-semibold text-gray-900 dark:text-white">
+                  {templates.find(t => t.id === selectedTemplate)?.name}
+                </p>
+              </div>
+            </div>
+            <Button 
+              onClick={handleContinue} 
+              size="lg"
+              className="w-full md:w-auto shadow-lg text-lg px-12 py-4"
+            >
+              {t.cta.continue || 'Continuar con esta plantilla'} →
+            </Button>
+          </div>
         </div>
 
         {/* Info */}

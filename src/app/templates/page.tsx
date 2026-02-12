@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getAllTemplates } from '@/features/templates/registry';
@@ -28,9 +29,17 @@ export default function TemplatesPage() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button
             onClick={() => router.push('/')}
-            className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400"
+            className="flex items-center"
+            aria-label={`Ir al inicio de ${APP_CONFIG.name}`}
           >
-            {APP_CONFIG.name}
+            <Image
+              src="/logo-cvnova.svg"
+              alt={`Logo de ${APP_CONFIG.name}`}
+              width={180}
+              height={52}
+              className="h-10 w-auto"
+              priority
+            />
           </button>
           <Button variant="secondary" onClick={() => router.push('/')}>
             {t.cta.backHome || 'Volver'}

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCVData } from '@/shared/context/CVContext';
@@ -58,9 +59,17 @@ export default function EditorPage() {
           <div className="flex items-center justify-between">
             <button
               onClick={() => router.push('/')}
-              className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent"
+              className="flex items-center"
+              aria-label={`Ir al inicio de ${APP_CONFIG.name}`}
             >
-              {APP_CONFIG.name}
+              <Image
+                src="/logo-cvnova.svg"
+                alt={`Logo de ${APP_CONFIG.name}`}
+                width={180}
+                height={52}
+                className="h-10 w-auto"
+                priority
+              />
             </button>
             <div className="flex items-center gap-4">
               <Button variant="outline" onClick={() => router.push('/templates')}>

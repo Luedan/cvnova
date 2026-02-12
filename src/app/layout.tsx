@@ -1,10 +1,27 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { APP_CONFIG } from "@/shared/constants/app";
 import { LocaleProvider } from "@/shared/context/LocaleContext";
 import { CVProvider } from "@/shared/context/CVContext";
 import { ThemeProvider } from "@/shared/context/ThemeContext";
 import "./globals.css";
+
+const THEME_INIT_SCRIPT = `
+  (function() {
+    try {
+      var saved = localStorage.getItem('cvapp-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch {
+      var fallbackTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', fallbackTheme);
+    }
+  })();
+`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,23 +53,10 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                function getTheme() {
-                  const saved = localStorage.getItem('cvapp-theme');
-                  if (saved === 'light') return 'light';
-                  if (saved === 'dark') return 'dark';
-                  // Sistema o no guardado
-                  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
-                const theme = getTheme();
-                document.documentElement.setAttribute('data-theme', theme);
-              })();
-            `,
-          }}
-        />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {THEME_INIT_SCRIPT}
+        </Script>
+        <link rel="icon" href="/logo-cvnova.svg" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

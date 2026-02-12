@@ -57,5 +57,5 @@ export interface CVTemplate {
  */
 export interface TemplatePDFProps {
   data: import('@/shared/types/cv').CVData;
-  config?: TemplateConfig;
+  customColors?: TemplateColors;
 }

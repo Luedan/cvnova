@@ -12,6 +12,7 @@ import { EducationForm } from '@/features/editor/components/EducationForm';
 import { SkillsForm } from '@/features/editor/components/SkillsForm';
 import { LanguagesForm } from '@/features/editor/components/LanguagesForm';
 import { CVPreview } from '@/features/editor/components/CVPreview';
+import { ColorCustomizer } from '@/features/editor/components/ColorCustomizer';
 import { downloadPDF } from '@/features/pdf/utils/generatePDF';
 
 type Section = 'personal' | 'summary' | 'experience' | 'education' | 'skills' | 'languages' | 'certifications' | 'projects';
@@ -19,7 +20,7 @@ type Section = 'personal' | 'summary' | 'experience' | 'education' | 'skills' | 
 export default function EditorPage() {
   const router = useRouter();
   const { t } = useLocale();
-  const { cvData, templateId } = useCVData();
+  const { cvData, templateId, getCurrentColors } = useCVData();
   const [activeSection, setActiveSection] = useState<Section>('personal');
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -36,7 +37,10 @@ export default function EditorPage() {
     setIsDownloading(true);
     try {
       const filename = `CV_${cvData.personalInfo.firstName}_${cvData.personalInfo.lastName}.pdf`;
-      await downloadPDF(templateId, cvData, filename);
+      const colors = getCurrentColors();
+      console.log('[Download] Colors being used:', colors);
+      console.log('[Download] TemplateId:', templateId);
+      await downloadPDF(templateId, cvData, filename, colors);
     } catch (error) {
       console.error('Error descargando PDF:', error);
       alert('Error al generar el PDF. Por favor, intenta de nuevo.');
@@ -102,6 +106,9 @@ export default function EditorPage() {
               {activeSection === 'skills' && <SkillsForm />}
               {activeSection === 'languages' && <LanguagesForm />}
             </div>
+
+            {/* Color Customizer */}
+            <ColorCustomizer />
 
             {/* Auto-save indicator */}
             <div className="text-center text-sm text-gray-500 dark:text-gray-400">

@@ -5,18 +5,20 @@ import {
   Text,
   StyleSheet,
 } from '@react-pdf/renderer';
-import { type CVData } from '@/shared/types/cv';
+import { type TemplatePDFProps } from '@/features/templates/types';
+import { type TemplateColors } from '@/features/templates/types';
+import { getTemplate } from '@/features/templates/registry';
 
-const styles = StyleSheet.create({
+const createStyles = (colors: TemplateColors) => StyleSheet.create({
   page: {
     flexDirection: 'row',
     fontSize: 11,
     fontFamily: 'Helvetica',
-    backgroundColor: '#f9fafb',
+    backgroundColor: colors.background,
   },
   sidebar: {
     width: '35%',
-    backgroundColor: '#10b981',
+    backgroundColor: colors.primary,
     padding: 30,
     color: '#ffffff',
   },
@@ -26,7 +28,7 @@ const styles = StyleSheet.create({
     top: 0,
     width: 4,
     height: '100%',
-    backgroundColor: '#34d399',
+    backgroundColor: colors.accent || colors.primary,
   },
   mainContent: {
     flex: 1,
@@ -41,7 +43,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 12,
-    color: '#d1fae5',
+    color: '#ffffff',
     marginBottom: 15,
   },
   sidebarSection: {
@@ -50,7 +52,7 @@ const styles = StyleSheet.create({
   sidebarTitle: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#d1fae5',
+    color: '#ffffff',
     marginBottom: 8,
     textTransform: 'uppercase',
     letterSpacing: 1,
@@ -62,8 +64,8 @@ const styles = StyleSheet.create({
     lineHeight: 1.4,
   },
   skillChip: {
-    backgroundColor: '#d1fae5',
-    color: '#065f46',
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+    color: '#ffffff',
     padding: '5 10',
     borderRadius: 12,
     fontSize: 9,
@@ -77,7 +79,7 @@ const styles = StyleSheet.create({
   },
   languageLevel: {
     fontSize: 8,
-    color: '#a7f3d0',
+    color: '#ffffff',
   },
   section: {
     marginBottom: 20,
@@ -85,20 +87,20 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#10b981',
+    color: colors.primary,
     marginBottom: 10,
     paddingBottom: 5,
-    borderBottom: '2pt solid #10b981',
+    borderBottom: `2pt solid ${colors.primary}`,
   },
   summary: {
     fontSize: 11,
     lineHeight: 1.6,
-    color: '#374151',
+    color: colors.text,
     textAlign: 'justify',
     backgroundColor: '#ffffff',
     padding: 12,
     borderRadius: 6,
-    borderLeft: '3pt solid #10b981',
+    borderLeft: `3pt solid ${colors.primary}`,
   },
   experienceItem: {
     marginBottom: 15,
@@ -114,34 +116,34 @@ const styles = StyleSheet.create({
   jobTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#111827',
+    color: colors.text,
   },
   company: {
     fontSize: 10,
-    color: '#059669',
+    color: colors.primary,
     marginBottom: 4,
   },
   dateRange: {
     fontSize: 9,
-    color: '#6b7280',
-    backgroundColor: '#d1fae5',
+    color: colors.secondary,
+    backgroundColor: `${colors.primary}15`,
     padding: '3 8',
     borderRadius: 4,
   },
   description: {
     fontSize: 10,
     lineHeight: 1.5,
-    color: '#4b5563',
+    color: colors.text,
   },
   achievements: {
     marginTop: 6,
-    backgroundColor: '#ecfdf5',
+    backgroundColor: `${colors.primary}10`,
     padding: 8,
     borderRadius: 4,
   },
   achievement: {
     fontSize: 10,
-    color: '#065f46',
+    color: colors.primary,
     marginBottom: 2,
     paddingLeft: 10,
   },
@@ -150,17 +152,17 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 6,
     marginBottom: 10,
-    borderTop: '3pt solid #34d399',
+    borderTop: `3pt solid ${colors.accent || colors.primary}`,
   },
   projectName: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#059669',
+    color: colors.primary,
     marginBottom: 4,
   },
   projectDescription: {
     fontSize: 10,
-    color: '#4b5563',
+    color: colors.text,
     lineHeight: 1.4,
     marginBottom: 4,
   },
@@ -171,20 +173,22 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   techTag: {
-    backgroundColor: '#d1fae5',
-    color: '#065f46',
+    backgroundColor: `${colors.primary}20`,
+    color: colors.text,
     padding: '2 6',
     borderRadius: 3,
     fontSize: 8,
+    border: `1pt solid ${colors.primary}`,
   },
 });
 
-interface TechModernPDFProps {
-  data: CVData;
-}
-
-export const TechModernPDF = ({ data }: TechModernPDFProps) => {
+export const TechModernPDF = ({ data, customColors }: TemplatePDFProps) => {
   const { personalInfo, summary, experience, education, skills, languages, projects, certifications } = data;
+
+  // Usar colores personalizados o los de la plantilla
+  const template = getTemplate('tech-modern');
+  const colors = customColors || template.config.colors;
+  const styles = createStyles(colors);
 
   const formatDateRange = (start: string, end?: string, isCurrent?: boolean) => {
     const formatDate = (dateStr: string) => {
@@ -313,7 +317,7 @@ export const TechModernPDF = ({ data }: TechModernPDFProps) => {
                     <View style={styles.achievements}>
                       {exp.achievements.map((achievement, idx) => (
                         <Text key={idx} style={styles.achievement}>
-                          ▸ {achievement}
+                          • {achievement}
                         </Text>
                       ))}
                     </View>

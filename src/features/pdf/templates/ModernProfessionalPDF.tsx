@@ -5,35 +5,41 @@ import {
   Text,
   StyleSheet,
 } from '@react-pdf/renderer';
-import { type CVData } from '@/shared/types/cv';
+import { type TemplatePDFProps } from '@/features/templates/types';
+import { type TemplateColors } from '@/features/templates/types';
+import { getTemplate } from '@/features/templates/registry';
 
-// Registrar fuentes (puedes usar fuentes de Google Fonts o custom)
-// Font.register({
-//   family: 'Inter',
-//   src: 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2',
-// });
+// Colores por defecto
+const defaultColors: TemplateColors = {
+  primary: '#2563eb',
+  secondary: '#64748b',
+  text: '#1e293b',
+  background: '#ffffff',
+  accent: '#3b82f6',
+};
 
-const styles = StyleSheet.create({
+// Función para crear estilos dinámicos basados en colores
+const createStyles = (colors: TemplateColors) => StyleSheet.create({
   page: {
     padding: 40,
     fontSize: 11,
     fontFamily: 'Helvetica',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.background,
   },
   header: {
     marginBottom: 20,
-    borderBottom: '3pt solid #2563eb',
+    borderBottom: `3pt solid ${colors.primary}`,
     paddingBottom: 15,
   },
   name: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1e293b',
+    color: colors.text,
     marginBottom: 4,
   },
   title: {
     fontSize: 14,
-    color: '#64748b',
+    color: colors.secondary,
     marginBottom: 8,
   },
   contactInfo: {
@@ -41,7 +47,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 12,
     fontSize: 9,
-    color: '#64748b',
+    color: colors.secondary,
   },
   contactItem: {
     flexDirection: 'row',
@@ -53,7 +59,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#2563eb',
+    color: colors.primary,
     marginBottom: 8,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -61,7 +67,7 @@ const styles = StyleSheet.create({
   summary: {
     fontSize: 11,
     lineHeight: 1.6,
-    color: '#1e293b',
+    color: colors.text,
     textAlign: 'justify',
   },
   experienceItem: {
@@ -75,21 +81,21 @@ const styles = StyleSheet.create({
   jobTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#1e293b',
+    color: colors.text,
   },
   company: {
     fontSize: 11,
-    color: '#64748b',
+    color: colors.secondary,
     marginBottom: 2,
   },
   dateRange: {
     fontSize: 9,
-    color: '#64748b',
+    color: colors.secondary,
   },
   description: {
     fontSize: 10,
     lineHeight: 1.5,
-    color: '#475569',
+    color: colors.text,
     marginTop: 4,
   },
   achievements: {
@@ -97,7 +103,7 @@ const styles = StyleSheet.create({
   },
   achievement: {
     fontSize: 10,
-    color: '#475569',
+    color: colors.text,
     marginBottom: 2,
     paddingLeft: 10,
   },
@@ -107,11 +113,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   skillTag: {
-    backgroundColor: '#eff6ff',
-    color: '#2563eb',
+    backgroundColor: `${colors.primary}15`,
+    color: colors.text,
     padding: '4 8',
     borderRadius: 4,
     fontSize: 9,
+    border: `1pt solid ${colors.primary}`,
   },
   twoColumn: {
     flexDirection: 'row',
@@ -122,12 +129,15 @@ const styles = StyleSheet.create({
   },
 });
 
-interface ModernProfessionalPDFProps {
-  data: CVData;
-}
-
-export const ModernProfessionalPDF = ({ data }: ModernProfessionalPDFProps) => {
+export const ModernProfessionalPDF = ({ data, customColors }: TemplatePDFProps) => {
   const { personalInfo, summary, experience, education, skills, languages, certifications } = data;
+
+  // Usar colores personalizados o los de la plantilla
+  const template = getTemplate('modern-professional');
+  const colors = customColors || template.config.colors;
+  console.log('[ModernProfessionalPDF] Custom colors received:', customColors);
+  console.log('[ModernProfessionalPDF] Final colors being used:', colors);
+  const styles = createStyles(colors);
 
   const formatDateRange = (start: string, end?: string, isCurrent?: boolean) => {
     const formatDate = (dateStr: string) => {

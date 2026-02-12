@@ -2,11 +2,17 @@
 
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { type CVData } from '@/shared/types/cv';
+import { type TemplateColors } from '@/features/templates/types';
+import { getTemplate } from '@/features/templates/registry';
 import { initialCVData } from '@/shared/constants/initialData';
 
 interface CVContextValue {
   cvData: CVData;
   templateId: string;
+  customColors: TemplateColors | null;
+  getCurrentColors: () => TemplateColors;
+  setCustomColors: (colors: TemplateColors) => void;
+  resetColors: () => void;
   updateCVData: (data: Partial<CVData>) => void;
   updatePersonalInfo: (info: Partial<CVData['personalInfo']>) => void;
   updateExperience: (experience: CVData['experience']) => void;
@@ -25,10 +31,12 @@ interface CVContextValue {
 const CVContext = createContext<CVContextValue | null>(null);
 
 const STORAGE_KEY = 'cvapp-draft';
+const COLORS_KEY_PREFIX = 'cvapp-colors-';
 
 export const CVProvider = ({ children }: { children: React.ReactNode }) => {
   const [cvData, setCVData] = useState<CVData>(initialCVData);
   const [templateId, setTemplateIdState] = useState<string>(initialCVData.templateId);
+  const [customColors, setCustomColorsState] = useState<TemplateColors | null>(null);
 
   const loadDraft = useCallback(() => {
     try {
@@ -37,6 +45,13 @@ export const CVProvider = ({ children }: { children: React.ReactNode }) => {
         const { cvData: savedData, templateId: savedTemplateId } = JSON.parse(saved);
         setCVData(savedData);
         setTemplateIdState(savedTemplateId || savedData.templateId);
+        
+        // Cargar colores personalizados si existen
+        const colorsKey = `${COLORS_KEY_PREFIX}${savedTemplateId || savedData.templateId}`;
+        const savedColors = localStorage.getItem(colorsKey);
+        if (savedColors) {
+          setCustomColorsState(JSON.parse(savedColors));
+        }
       }
     } catch (error) {
       console.error('Error loading draft:', error);
@@ -93,11 +108,61 @@ export const CVProvider = ({ children }: { children: React.ReactNode }) => {
   const setTemplateId = useCallback((id: string) => {
     setTemplateIdState(id);
     setCVData((prev) => ({ ...prev, templateId: id }));
+    
+    // Reset colores personalizados al cambiar plantilla
+    setCustomColorsState(null);
+    
+    // Intentar cargar colores guardados para la nueva plantilla
+    const colorsKey = `${COLORS_KEY_PREFIX}${id}`;
+    const savedColors = localStorage.getItem(colorsKey);
+    if (savedColors) {
+      try {
+        setCustomColorsState(JSON.parse(savedColors));
+      } catch (error) {
+        console.error('Error loading template colors:', error);
+      }
+    }
   }, []);
+
+  const setCustomColors = useCallback((colors: TemplateColors) => {
+    console.log('[CVContext] Setting custom colors:', colors);
+    setCustomColorsState(colors);
+    // Guardar en localStorage
+    const colorsKey = `${COLORS_KEY_PREFIX}${templateId}`;
+    localStorage.setItem(colorsKey, JSON.stringify(colors));
+    console.log('[CVContext] Saved to localStorage key:', colorsKey);
+  }, [templateId]);
+
+  const resetColors = useCallback(() => {
+    setCustomColorsState(null);
+    const colorsKey = `${COLORS_KEY_PREFIX}${templateId}`;
+    localStorage.removeItem(colorsKey);
+  }, [templateId]);
+
+  const getCurrentColors = useCallback((): TemplateColors => {
+    // Si hay colores personalizados, usarlos
+    if (customColors) return customColors;
+    
+    // Si no, usar los colores por defecto de la plantilla
+    try {
+      const template = getTemplate(templateId as any);
+      return template.config.colors;
+    } catch {
+      // Fallback a colores por defecto
+      return {
+        primary: '#2563eb',
+        secondary: '#64748b',
+        text: '#1e293b',
+        background: '#ffffff',
+        accent: '#3b82f6',
+      };
+    }
+  }, [customColors, templateId]);
 
   const resetCVData = useCallback(() => {
     setCVData(initialCVData);
     setTemplateIdState(initialCVData.templateId);
+    setCustomColorsState(null);
     localStorage.removeItem(STORAGE_KEY);
   }, []);
 
@@ -124,6 +189,10 @@ export const CVProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         cvData,
         templateId,
+        customColors,
+        getCurrentColors,
+        setCustomColors,
+        resetColors,
         updateCVData,
         updatePersonalInfo,
         updateExperience,

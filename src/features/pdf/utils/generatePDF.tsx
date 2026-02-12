@@ -1,13 +1,20 @@
 import { pdf } from '@react-pdf/renderer';
 import { type CVData } from '@/shared/types/cv';
+import { type TemplateColors } from '@/features/templates/types';
 import { getPDFTemplate } from '@/features/pdf/templates';
 
 /**
  * Genera un PDF basado en los datos del CV y la plantilla seleccionada
  */
-export const generatePDF = async (templateId: string, data: CVData): Promise<Blob> => {
+export const generatePDF = async (
+  templateId: string,
+  data: CVData,
+  customColors?: TemplateColors
+): Promise<Blob> => {
+  console.log('[generatePDF] TemplateId:', templateId);
+  console.log('[generatePDF] Custom colors:', customColors);
   const PDFComponent = getPDFTemplate(templateId);
-  const blob = await pdf(<PDFComponent data={data} />).toBlob();
+  const blob = await pdf(<PDFComponent data={data} customColors={customColors} />).toBlob();
   return blob;
 };
 
@@ -17,10 +24,11 @@ export const generatePDF = async (templateId: string, data: CVData): Promise<Blo
 export const downloadPDF = async (
   templateId: string,
   data: CVData,
-  filename: string = 'cv.pdf'
+  filename: string = 'cv.pdf',
+  customColors?: TemplateColors
 ): Promise<void> => {
   try {
-    const blob = await generatePDF(templateId, data);
+    const blob = await generatePDF(templateId, data, customColors);
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -40,8 +48,9 @@ export const downloadPDF = async (
  */
 export const generatePDFPreviewURL = async (
   templateId: string,
-  data: CVData
+  data: CVData,
+  customColors?: TemplateColors
 ): Promise<string> => {
-  const blob = await generatePDF(templateId, data);
+  const blob = await generatePDF(templateId, data, customColors);
   return URL.createObjectURL(blob);
 };

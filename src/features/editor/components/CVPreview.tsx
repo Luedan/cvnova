@@ -6,7 +6,7 @@ import { getTemplate } from '@/features/templates/registry';
 import { generatePDFPreviewURL } from '@/features/pdf/utils/generatePDF';
 
 export const CVPreview = () => {
-  const { cvData, templateId } = useCVData();
+  const { cvData, templateId, getCurrentColors, customColors } = useCVData();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const template = getTemplate(templateId as 'modern-professional' | 'creative-designer' | 'minimalist' | 'tech-modern');
@@ -17,7 +17,8 @@ export const CVPreview = () => {
     const generatePreview = async () => {
       setIsGenerating(true);
       try {
-        const url = await generatePDFPreviewURL(templateId, cvData);
+        const colors = getCurrentColors();
+        const url = await generatePDFPreviewURL(templateId, cvData, colors);
         if (isMounted) {
           // Liberar URL anterior
           if (previewUrl) {
@@ -42,7 +43,7 @@ export const CVPreview = () => {
       clearTimeout(timeoutId);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cvData, templateId]);
+  }, [cvData, templateId, customColors]);
 
   // Limpiar URL al desmontar
   useEffect(() => {

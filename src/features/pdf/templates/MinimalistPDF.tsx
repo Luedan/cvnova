@@ -5,32 +5,34 @@ import {
   Text,
   StyleSheet,
 } from '@react-pdf/renderer';
-import { type CVData } from '@/shared/types/cv';
+import { type TemplatePDFProps } from '@/features/templates/types';
+import { type TemplateColors } from '@/features/templates/types';
+import { getTemplate } from '@/features/templates/registry';
 
-const styles = StyleSheet.create({
+const createStyles = (colors: TemplateColors) => StyleSheet.create({
   page: {
     padding: 50,
     fontSize: 11,
     fontFamily: 'Helvetica',
-    backgroundColor: '#ffffff',
-    color: '#111827',
+    backgroundColor: colors.background,
+    color: colors.text,
   },
   header: {
     marginBottom: 30,
-    borderTop: '1pt solid #000000',
-    borderBottom: '1pt solid #000000',
+    borderTop: `1pt solid ${colors.primary}`,
+    borderBottom: `1pt solid ${colors.primary}`,
     paddingVertical: 20,
   },
   name: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#000000',
+    color: colors.primary,
     marginBottom: 5,
     letterSpacing: 1,
   },
   title: {
     fontSize: 12,
-    color: '#6b7280',
+    color: colors.secondary,
     textTransform: 'uppercase',
     letterSpacing: 2,
   },
@@ -39,7 +41,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 15,
     fontSize: 9,
-    color: '#6b7280',
+    color: colors.secondary,
     marginTop: 10,
   },
   section: {
@@ -48,7 +50,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#000000',
+    color: colors.primary,
     marginBottom: 12,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
@@ -56,7 +58,7 @@ const styles = StyleSheet.create({
   summary: {
     fontSize: 11,
     lineHeight: 1.7,
-    color: '#374151',
+    color: colors.text,
     textAlign: 'justify',
   },
   experienceItem: {
@@ -71,28 +73,28 @@ const styles = StyleSheet.create({
   jobTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#000000',
+    color: colors.primary,
   },
   company: {
     fontSize: 10,
-    color: '#6b7280',
+    color: colors.secondary,
     marginBottom: 6,
   },
   dateRange: {
     fontSize: 9,
-    color: '#9ca3af',
+    color: colors.secondary,
   },
   description: {
     fontSize: 10,
     lineHeight: 1.6,
-    color: '#4b5563',
+    color: colors.text,
   },
   achievements: {
     marginTop: 6,
   },
   achievement: {
     fontSize: 10,
-    color: '#4b5563',
+    color: colors.text,
     marginBottom: 3,
     paddingLeft: 10,
   },
@@ -102,12 +104,12 @@ const styles = StyleSheet.create({
   },
   skillItem: {
     fontSize: 10,
-    color: '#374151',
+    color: colors.text,
     paddingLeft: 5,
   },
   divider: {
     height: 0.5,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: colors.secondary,
     marginVertical: 8,
   },
   twoColumn: {
@@ -119,12 +121,13 @@ const styles = StyleSheet.create({
   },
 });
 
-interface MinimalistPDFProps {
-  data: CVData;
-}
-
-export const MinimalistPDF = ({ data }: MinimalistPDFProps) => {
+export const MinimalistPDF = ({ data, customColors }: TemplatePDFProps) => {
   const { personalInfo, summary, experience, education, skills, languages, certifications } = data;
+
+  // Usar colores personalizados o los de la plantilla
+  const template = getTemplate('minimalist');
+  const colors = customColors || template.config.colors;
+  const styles = createStyles(colors);
 
   const formatDateRange = (start: string, end?: string, isCurrent?: boolean) => {
     const formatDate = (dateStr: string) => {

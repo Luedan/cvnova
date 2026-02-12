@@ -30,6 +30,8 @@ export const ROUTES = {
   TEMPLATES: '/templates',
   EDITOR: '/editor',
   PREVIEW: '/preview',
+  TERMS: '/terminos',
+  PRIVACY_POLICY: '/privacidad',
 } as const;
 
 // Mensajes de error comunes

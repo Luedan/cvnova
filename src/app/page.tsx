@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/Button';
 import { FeatureCard } from '@/shared/components/FeatureCard';
 import { LanguageSwitcher } from '@/shared/components/LanguageSwitcher';
 import { PayPalDonateButton } from '@/shared/components/PayPalDonateButton';
-import { APP_CONFIG } from '@/shared/constants/app';
+import { APP_CONFIG, ROUTES } from '@/shared/constants/app';
 import { ThemeToggle } from '@/shared/components/ThemeToggle';
 import { useLocale } from '@/shared/context/LocaleContext';
 
@@ -497,12 +497,12 @@ export default function Home() {
               <h3 className="font-semibold text-white mb-4">{t.footer.legal}</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
+                  <a href={ROUTES.TERMS} className="hover:text-white transition-colors">
                     {t.footer.terms}
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
+                  <a href={ROUTES.PRIVACY_POLICY} className="hover:text-white transition-colors">
                     {t.footer.privacyPolicy}
                   </a>
                 </li>

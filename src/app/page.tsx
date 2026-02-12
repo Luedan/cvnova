@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/shared/components/Button';
 import { FeatureCard } from '@/shared/components/FeatureCard';
 import { LanguageSwitcher } from '@/shared/components/LanguageSwitcher';
+import { PayPalDonateButton } from '@/shared/components/PayPalDonateButton';
+import { APP_CONFIG } from '@/shared/constants/app';
 import { ThemeToggle } from '@/shared/components/ThemeToggle';
 import { useLocale } from '@/shared/context/LocaleContext';
 
@@ -32,7 +34,7 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <span className="text-xl font-bold text-gray-900 dark:text-white">CVApp</span>
+              <span className="text-xl font-bold text-gray-900 dark:text-white">{APP_CONFIG.name}</span>
             </div>
             <div className="flex items-center gap-4">
               <nav className="hidden md:flex items-center space-x-8">
@@ -455,9 +457,10 @@ export default function Home() {
                     />
                   </svg>
                 </div>
-                <span className="text-xl font-bold text-white">CVApp</span>
+                <span className="text-xl font-bold text-white">{APP_CONFIG.name}</span>
               </div>
               <p className="text-sm">{t.footer.description}</p>
+              <PayPalDonateButton floating />
             </div>
 
             <div>
@@ -509,7 +512,7 @@ export default function Home() {
 
           <div className="border-t border-gray-800 pt-8 text-center text-sm">
             <p>
-              &copy; {new Date().getFullYear()} CVApp. {t.footer.copyright}
+              &copy; {new Date().getFullYear()} {APP_CONFIG.name}. {t.footer.copyright}
               <span className="block mt-2 text-xs text-gray-500">
                 {t.footer.disclaimer}
               </span>

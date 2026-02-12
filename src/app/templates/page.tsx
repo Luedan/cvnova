@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { getAllTemplates } from '@/features/templates/registry';
 import { TemplateCard } from '@/features/templates/components/TemplateCard';
 import { Button } from '@/shared/components/Button';
+import { APP_CONFIG } from '@/shared/constants/app';
 import { useLocale } from '@/shared/context/LocaleContext';
 import { useCVData } from '@/shared/context/CVContext';
 
@@ -29,7 +30,7 @@ export default function TemplatesPage() {
             onClick={() => router.push('/')}
             className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400"
           >
-            CVApp
+            {APP_CONFIG.name}
           </button>
           <Button variant="secondary" onClick={() => router.push('/')}>
             {t.cta.backHome || 'Volver'}

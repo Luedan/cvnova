@@ -1,5 +1,5 @@
 /**
- * Constantes de la aplicación CVApp
+ * Constantes de la aplicación
  * Siguiendo convención UPPER_SNAKE_CASE del AGENTS.md
  */
 
@@ -17,7 +17,7 @@ export const STORAGE_KEYS = {
 
 // Configuración de la aplicación
 export const APP_CONFIG = {
-  name: 'CVApp',
+  name: 'CVNova',
   version: '1.0.0',
   locale: 'es-ES',
   defaultTemplate: 'modern-professional',

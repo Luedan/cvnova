@@ -4,6 +4,7 @@ import {
   View,
   Text,
   StyleSheet,
+  Image,
 } from '@react-pdf/renderer';
 import { type TemplatePDFProps } from '@/features/templates/types';
 import { type TemplateColors } from '@/features/templates/types';
@@ -20,6 +21,18 @@ const createStyles = (colors: TemplateColors) => StyleSheet.create({
     backgroundColor: colors.primary,
     padding: 30,
     marginBottom: 25,
+    flexDirection: 'row',
+    gap: 20,
+  },
+  headerContent: {
+    flex: 1,
+  },
+  profilePhoto: {
+    width: 85,
+    height: 85,
+    borderRadius: 42.5,
+    objectFit: 'cover',
+    border: '3pt solid rgba(255, 255, 255, 0.5)',
   },
   headerGradient: {
     position: 'absolute',
@@ -189,15 +202,20 @@ export const CreativeDesignerPDF = ({ data, customColors }: TemplatePDFProps) =>
         {/* Creative Header */}
         <View style={styles.header}>
           <View style={styles.headerGradient} />
-          <Text style={styles.name}>
-            {personalInfo.firstName} {personalInfo.lastName}
-          </Text>
-          {personalInfo.title && <Text style={styles.title}>{personalInfo.title}</Text>}
-          <View style={styles.contactInfo}>
-            {personalInfo.email && <Text>{personalInfo.email}</Text>}
-            {personalInfo.phone && <Text>{personalInfo.phone}</Text>}
-            {personalInfo.location && <Text>{personalInfo.location}</Text>}
-            {personalInfo.website && <Text>{personalInfo.website}</Text>}
+          {personalInfo.photo && (
+            <Image src={personalInfo.photo} style={styles.profilePhoto} />
+          )}
+          <View style={styles.headerContent}>
+            <Text style={styles.name}>
+              {personalInfo.firstName} {personalInfo.lastName}
+            </Text>
+            {personalInfo.title && <Text style={styles.title}>{personalInfo.title}</Text>}
+            <View style={styles.contactInfo}>
+              {personalInfo.email && <Text>{personalInfo.email}</Text>}
+              {personalInfo.phone && <Text>{personalInfo.phone}</Text>}
+              {personalInfo.location && <Text>{personalInfo.location}</Text>}
+              {personalInfo.website && <Text>{personalInfo.website}</Text>}
+            </View>
           </View>
         </View>
 

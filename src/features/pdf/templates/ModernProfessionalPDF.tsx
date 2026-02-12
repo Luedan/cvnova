@@ -4,6 +4,7 @@ import {
   View,
   Text,
   StyleSheet,
+  Image,
 } from '@react-pdf/renderer';
 import { type TemplatePDFProps } from '@/features/templates/types';
 import { type TemplateColors } from '@/features/templates/types';
@@ -30,6 +31,18 @@ const createStyles = (colors: TemplateColors) => StyleSheet.create({
     marginBottom: 20,
     borderBottom: `3pt solid ${colors.primary}`,
     paddingBottom: 15,
+    flexDirection: 'row',
+    gap: 15,
+  },
+  headerContent: {
+    flex: 1,
+  },
+  profilePhoto: {
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    objectFit: 'cover',
+    border: `2pt solid ${colors.primary}`,
   },
   name: {
     fontSize: 28,
@@ -135,8 +148,6 @@ export const ModernProfessionalPDF = ({ data, customColors }: TemplatePDFProps) 
   // Usar colores personalizados o los de la plantilla
   const template = getTemplate('modern-professional');
   const colors = customColors || template.config.colors;
-  console.log('[ModernProfessionalPDF] Custom colors received:', customColors);
-  console.log('[ModernProfessionalPDF] Final colors being used:', colors);
   const styles = createStyles(colors);
 
   const formatDateRange = (start: string, end?: string, isCurrent?: boolean) => {
@@ -155,15 +166,20 @@ export const ModernProfessionalPDF = ({ data, customColors }: TemplatePDFProps) 
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.name}>
-            {personalInfo.firstName} {personalInfo.lastName}
-          </Text>
-          {personalInfo.title && <Text style={styles.title}>{personalInfo.title}</Text>}
-          <View style={styles.contactInfo}>
-            {personalInfo.email && <Text style={styles.contactItem}>{personalInfo.email}</Text>}
-            {personalInfo.phone && <Text style={styles.contactItem}>{personalInfo.phone}</Text>}
-            {personalInfo.location && <Text style={styles.contactItem}>{personalInfo.location}</Text>}
-            {personalInfo.linkedin && <Text style={styles.contactItem}>{personalInfo.linkedin}</Text>}
+          {personalInfo.photo && (
+            <Image src={personalInfo.photo} style={styles.profilePhoto} />
+          )}
+          <View style={styles.headerContent}>
+            <Text style={styles.name}>
+              {personalInfo.firstName} {personalInfo.lastName}
+            </Text>
+            {personalInfo.title && <Text style={styles.title}>{personalInfo.title}</Text>}
+            <View style={styles.contactInfo}>
+              {personalInfo.email && <Text style={styles.contactItem}>{personalInfo.email}</Text>}
+              {personalInfo.phone && <Text style={styles.contactItem}>{personalInfo.phone}</Text>}
+              {personalInfo.location && <Text style={styles.contactItem}>{personalInfo.location}</Text>}
+              {personalInfo.linkedin && <Text style={styles.contactItem}>{personalInfo.linkedin}</Text>}
+            </View>
           </View>
         </View>
 

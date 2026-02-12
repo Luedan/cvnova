@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCVData } from '@/shared/context/CVContext';
 import { useLocale } from '@/shared/context/LocaleContext';
 import { Button } from '@/shared/components/Button';
+import { APP_CONFIG } from '@/shared/constants/app';
 import { PersonalInfoForm } from '@/features/editor/components/PersonalInfoForm';
 import { SummaryForm } from '@/features/editor/components/SummaryForm';
 import { ExperienceForm } from '@/features/editor/components/ExperienceForm';
@@ -59,7 +60,7 @@ export default function EditorPage() {
               onClick={() => router.push('/')}
               className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent"
             >
-              CVApp
+              {APP_CONFIG.name}
             </button>
             <div className="flex items-center gap-4">
               <Button variant="outline" onClick={() => router.push('/templates')}>

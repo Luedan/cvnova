@@ -4,6 +4,7 @@ import {
   View,
   Text,
   StyleSheet,
+  Image,
 } from '@react-pdf/renderer';
 import { type TemplatePDFProps } from '@/features/templates/types';
 import { type TemplateColors } from '@/features/templates/types';
@@ -33,6 +34,15 @@ const createStyles = (colors: TemplateColors) => StyleSheet.create({
   mainContent: {
     flex: 1,
     padding: 30,
+  },
+  profilePhoto: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    objectFit: 'cover',
+    alignSelf: 'center',
+    marginBottom: 15,
+    border: '3pt solid rgba(255, 255, 255, 0.3)',
   },
   name: {
     fontSize: 22,
@@ -207,6 +217,10 @@ export const TechModernPDF = ({ data, customColors }: TemplatePDFProps) => {
         {/* Sidebar */}
         <View style={styles.sidebar}>
           <View style={styles.sidebarAccent} />
+          
+          {personalInfo.photo && (
+            <Image src={personalInfo.photo} style={styles.profilePhoto} />
+          )}
           
           <Text style={styles.name}>
             {personalInfo.firstName}

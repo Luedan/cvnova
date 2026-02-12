@@ -4,6 +4,7 @@ import {
   View,
   Text,
   StyleSheet,
+  Image,
 } from '@react-pdf/renderer';
 import { type TemplatePDFProps } from '@/features/templates/types';
 import { type TemplateColors } from '@/features/templates/types';
@@ -22,6 +23,15 @@ const createStyles = (colors: TemplateColors) => StyleSheet.create({
     borderTop: `1pt solid ${colors.primary}`,
     borderBottom: `1pt solid ${colors.primary}`,
     paddingVertical: 20,
+    alignItems: 'center',
+  },
+  profilePhoto: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    objectFit: 'cover',
+    marginBottom: 12,
+    border: `1.5pt solid ${colors.primary}`,
   },
   name: {
     fontSize: 26,
@@ -145,6 +155,9 @@ export const MinimalistPDF = ({ data, customColors }: TemplatePDFProps) => {
       <Page size="A4" style={styles.page}>
         {/* Minimalist Header */}
         <View style={styles.header}>
+          {personalInfo.photo && (
+            <Image src={personalInfo.photo} style={styles.profilePhoto} />
+          )}
           <Text style={styles.name}>
             {personalInfo.firstName} {personalInfo.lastName}
           </Text>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { APP_CONFIG } from "@/shared/constants/app";
 import { LocaleProvider } from "@/shared/context/LocaleContext";
 import { CVProvider } from "@/shared/context/CVContext";
 import { ThemeProvider } from "@/shared/context/ThemeContext";
@@ -16,12 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CVApp - Create Your Professional Resume Free | Crea tu Currículum Profesional Gratis",
+  title: `${APP_CONFIG.name} - Create Your Professional Resume Free | Crea tu Currículum Profesional Gratis`,
   description: "Generate professional high-quality resumes with predefined templates. 100% private and free. | Genera currículums profesionales de alta calidad con plantillas predefinidas. 100% privado y gratuito.",
   keywords: ["resume", "CV", "curriculum vitae", "currículum", "plantillas", "templates", "PDF", "resume builder", "generador de CV"],
-  authors: [{ name: "CVApp" }],
+  authors: [{ name: APP_CONFIG.name }],
   openGraph: {
-    title: "CVApp - Create Your Professional Resume Free",
+    title: `${APP_CONFIG.name} - Create Your Professional Resume Free`,
     description: "Generate professional high-quality resumes with predefined templates. 100% private and free.",
     type: "website",
   },

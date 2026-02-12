@@ -10,7 +10,7 @@ export const techModernTemplate: CVTemplate = {
   category: 'modern',
   description: 'Diseño moderno con toques tecnológicos para desarrolladores e ingenieros',
   thumbnail: '/templates/tech-modern.svg',
-  isPremium: true,
+  isPremium: false,
   config: {
     colors: {
       primary: '#10b981',

@@ -1,6 +1,8 @@
 /**
  * English translations
  */
+import { APP_CONFIG } from '@/shared/constants/app';
+
 export const en = {
   header: {
     features: 'Features',
@@ -53,7 +55,7 @@ export const en = {
   },
   privacy: {
     title: 'Your Privacy is Our Priority',
-    description: 'Unlike other tools, CVApp works completely in your browser.',
+    description: `Unlike other tools, ${APP_CONFIG.name} works completely in your browser.`,
     descriptionHighlight: 'We do not collect, store, or share your personal information.',
     cards: {
       noServers: {

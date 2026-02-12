@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LocaleProvider } from "@/shared/context/LocaleContext";
+import { CVProvider } from "@/shared/context/CVContext";
+import { ThemeProvider } from "@/shared/context/ThemeContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,13 +33,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                function getTheme() {
+                  const saved = localStorage.getItem('cvapp-theme');
+                  if (saved === 'light') return 'light';
+                  if (saved === 'dark') return 'dark';
+                  // Sistema o no guardado
+                  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                const theme = getTheme();
+                document.documentElement.setAttribute('data-theme', theme);
+              })();
+            `,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <LocaleProvider>
-          {children}
-        </LocaleProvider>
+        <ThemeProvider>
+          <LocaleProvider>
+            <CVProvider>
+              {children}
+            </CVProvider>
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

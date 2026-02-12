@@ -21,6 +21,7 @@ export const APP_CONFIG = {
   version: '1.0.0',
   locale: 'es-ES',
   defaultTemplate: 'modern-professional',
+  repositoryUrl: 'https://github.com/Luedan/cvnova',
 } as const;
 
 // URLs y rutas

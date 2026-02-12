@@ -506,6 +506,16 @@ export default function Home() {
                     {t.footer.privacyPolicy}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={APP_CONFIG.repositoryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    GitHub
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
